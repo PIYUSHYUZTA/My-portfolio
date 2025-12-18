@@ -34,7 +34,7 @@ const projects = [
             { value: "50+", label: "Active Users" },
             { value: "0ms", label: "Latency" }
         ],
-        images: ["https://placehold.co/1200x800/112240/64ffda?text=Algorithm+Suite+Console", "https://placehold.co/1200x800/0a192f/64ffda?text=Game+Logic+Tree"]
+        images: ["/assets/img/algo_ui.png", "/assets/img/algo_ui.png"]
     },
     {
         title: "Sentiment Analysis Engine",
@@ -65,7 +65,7 @@ const projects = [
             { value: "12%", label: "Improvement" },
             { value: "24/7", label: "Uptime" }
         ],
-        images: ["https://placehold.co/1200x800/112240/3b82f6?text=Sentiment+Dashboard", "https://placehold.co/1200x800/0a192f/3b82f6?text=Transformer+Metrics"]
+        images: ["/assets/img/sentiment_ui.png", "/assets/img/sentiment_ui.png"]
     },
     {
         title: "E-Commerce Dashboard",
@@ -96,7 +96,7 @@ const projects = [
             { value: "100%", label: "Reliability" },
             { value: "4.8/5", label: "UX Score" }
         ],
-        images: ["https://placehold.co/1200x800/112240/f59e0b?text=Admin+Dashboard+UI", "https://placehold.co/1200x800/0a192f/f59e0b?text=Sales+Charts"]
+        images: ["/assets/img/ecommerce_ui.png", "/assets/img/ecommerce_ui.png"]
     },
     {
         title: "Task Master AI",
@@ -206,8 +206,8 @@ export const Projects = () => {
                     <h2 className="text-5xl font-bold text-slate-light mb-4">
                         Selected <span className="text-teal">Works</span>
                     </h2>
-                    <p className="text-slate font-light max-w-xl">
-                        A collection of projects where I've turned complex problems into elegant solutions.
+                    <p className="text-slate font-light max-w-xl text-xl tracking-wide">
+                        My Learning Journey
                     </p>
                 </motion.div>
 

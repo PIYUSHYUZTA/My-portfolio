@@ -4,6 +4,7 @@ import { FaReact, FaNodeJs, FaPython, FaGithub, FaHtml5, FaCss3Alt, FaChartLine,
 import { SiNextdotjs, SiTailwindcss, SiJavascript } from 'react-icons/si';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInUp, jitterHover } from '../utils/motion';
+import { SkillCard3D } from '../components/ui/SkillCard3D';
 
 const StarRating = ({ rating }) => {
     return (
@@ -69,7 +70,7 @@ export const Skills = () => {
                     <h2 className="text-5xl font-bold text-slate-light mb-4">
                         Technical <span className="text-teal">Arsenal</span>
                     </h2>
-                    <p className="text-slate font-light">
+                    <p className="text-slate font-light text-lg">
                         A verified stack of technologies I use to architect scalable solutions.
                     </p>
                 </motion.div>
@@ -90,16 +91,9 @@ export const Skills = () => {
                                     <motion.div
                                         key={skill.name}
                                         variants={fadeInUp}
-                                        whileHover={jitterHover.hover}
-                                        className="bg-navy-800 border border-navy-700 rounded-lg p-6 flex flex-col items-center gap-4 cursor-pointer hover:border-teal hover:shadow-[0_0_20px_rgba(100,255,218,0.1)] transition-all h-full justify-between"
+                                        className="h-full"
                                     >
-                                        <div className="text-4xl mt-2" style={{ color: skill.color }}>
-                                            {skill.icon}
-                                        </div>
-                                        <div className="text-center">
-                                            <h4 className="font-bold text-slate-light mb-2">{skill.name}</h4>
-                                            <StarRating rating={skill.rating} />
-                                        </div>
+                                        <SkillCard3D skill={skill} />
                                     </motion.div>
                                 ))}
                             </div>

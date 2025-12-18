@@ -1,101 +1,87 @@
 import React from 'react'
 import { Section } from '../components/ui/Section'
 import { motion } from 'framer-motion'
-import { TypeAnimation } from 'react-type-animation'
-// import { ArrowRight, Download, CheckCircle } from 'lucide-react'
-import { fadeInUp, staggerContainer } from '../utils/motion'
-import { HeroGeometric } from '../components/ui/HeroGeometric'
+import { WarpTunnel } from '../components/canvas/WarpTunnel'
 import { Magnetic } from '../components/ui/Magnetic'
+import { fadeInUp, staggerContainer } from '../utils/motion'
+import { ShowreelModal } from '../components/ui/ShowreelModal'
+import { Play } from 'lucide-react'
+import { useState } from 'react'
 
 export const Hero = () => {
-  return (
-    <Section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background elements - Adjusted to show 3D BG */}
-      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-navy-900/0 via-navy-900/10 to-navy-900 pointer-events-none z-0" />
+  const [showreelOpen, setShowreelOpen] = useState(false)
 
+  return (
+    <Section id="home" className="h-screen flex items-center justify-center relative overflow-hidden p-0">
+
+      {/* 1. THE WARP TUNNEL BACKGROUND */}
+      <WarpTunnel />
+
+      {/* 2. OVERLAY CONTENT (Editorial Style) */}
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="container mx-auto px-6 max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+        className="relative z-10 w-full h-full flex flex-col items-center justify-center pointer-events-none"
       >
-        {/* Text Content */}
-        <div className="text-left">
-          <motion.div variants={fadeInUp} className="flex items-center gap-2 mb-6">
-            <span className="text-teal font-mono text-sm tracking-widest uppercase bg-teal/10 px-3 py-1 rounded">
-              Available for hire
-            </span>
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal"></span>
-            </span>
+        <div className="container mx-auto px-6 text-center">
+
+          {/* TOP LABEL */}
+          <motion.div variants={fadeInUp} className="mb-4">
+            <button
+              onClick={() => setShowreelOpen(true)}
+              className="pointer-events-auto inline-flex items-center gap-2 px-6 py-2 rounded-full border border-teal/30 bg-black/50 backdrop-blur-md text-teal font-mono text-sm tracking-[0.2em] uppercase hover:bg-teal/10 transition-colors cursor-pointer group"
+            >
+              <Play size={14} className="fill-teal group-hover:scale-125 transition-transform" />
+              Watch Showreel
+            </button>
           </motion.div>
 
-          <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-bold text-slate-light leading-tight mb-6">
-            Building <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal to-blue-500">
-              Digital Experiences
-            </span>
+          {/* MASSIVE TYPOGRAPHY */}
+          <motion.h1
+            variants={fadeInUp}
+            className="font-bold leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50 mix-blend-overlay"
+            style={{ fontSize: 'clamp(4rem, 15vw, 15rem)' }}
+          >
+            DIGITAL
           </motion.h1>
 
-          <motion.div variants={fadeInUp} className="text-xl md:text-2xl text-slate mb-8 font-light min-h-[5rem] flex items-center">
-            <TypeAnimation
-              sequence={[
-                'I build web solutions that drive real business results.',
-                1500,
-                'I architect scalable systems.',
-                1500,
-                'I design interactive user interfaces.',
-                1500
-              ]}
-              wrapper="span"
-              speed={70}
-              repeat={Infinity}
-              cursor={true}
-            />
-          </motion.div>
+          <motion.h1
+            variants={fadeInUp}
+            className="font-bold leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-teal to-teal/50"
+            style={{ fontSize: 'clamp(4rem, 15vw, 15rem)' }}
+          >
+            ARCHITECT
+          </motion.h1>
 
-          <motion.p variants={fadeInUp} className="text-slate max-w-lg leading-relaxed mb-10 border-l-2 border-teal pl-6">
-            Turning complex ideas into real-world business results using modern technologies and AI-driven workflows.
+          {/* SUBTEXT */}
+          <motion.p variants={fadeInUp} className="mt-8 text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto font-light tracking-wide bg-black/40 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+            Building the future of web with <span className="text-teal font-bold">Warp Speed</span> precision.
           </motion.p>
 
-          <motion.div variants={fadeInUp} className="flex flex-wrap gap-4 mb-12">
+          {/* CTA BUTTONS (Pointer Events Auto to clickable) */}
+          <motion.div variants={fadeInUp} className="mt-12 flex gap-6 justify-center pointer-events-auto">
             <Magnetic>
-              <a href="#work" className="px-8 py-4 bg-teal text-navy-900 font-bold rounded-lg hover:bg-teal/90 transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(100,255,218,0.2)] hover:shadow-[0_0_30px_rgba(100,255,218,0.4)] transform hover:-translate-y-1">
-                View My Work <span>→</span>
+              <a href="#work" className="px-10 py-5 bg-teal text-black font-bold text-lg rounded-full hover:scale-110 transition-transform shadow-[0_0_50px_rgba(100,255,218,0.5)]">
+                Enter System
               </a>
             </Magnetic>
             <Magnetic>
-              <a
-                href="/resume.pdf"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert("Resume is currently being updated by the owner. Please check back soon!");
-                }}
-                download
-                className="px-8 py-4 bg-transparent border border-teal text-teal font-bold rounded-lg hover:bg-teal/10 transition-all flex items-center gap-2"
-              >
-                Download Resume <span>↓</span>
+              <a href="#contact" className="px-10 py-5 border border-white/20 bg-black/50 backdrop-blur-md text-white font-bold text-lg rounded-full hover:bg-white/10 transition-all">
+                Contact Me
               </a>
             </Magnetic>
           </motion.div>
 
-          <motion.div variants={fadeInUp} className="flex gap-6 text-sm font-mono text-slate-dark">
-            <div className="flex items-center gap-2">
-              <span className="text-teal">✓</span> 10+ Projects
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-teal">✓</span> 5-Star Rating
-            </div>
-          </motion.div>
         </div>
-
-        {/* Visual Content */}
-        <motion.div variants={fadeInUp} className="hidden lg:block relative w-full h-[600px] pointer-events-auto">
-          <HeroGeometric badge="React" />
-        </motion.div>
-
       </motion.div>
+
+      {/* 3. VIGNETTE OVERLAY */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] opacity-80" />
+
+      {/* 4. MODALS */}
+      <ShowreelModal isOpen={showreelOpen} onClose={() => setShowreelOpen(false)} />
+
     </Section>
   )
 }

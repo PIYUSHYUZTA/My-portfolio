@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { Mail, Smartphone, Linkedin, Calendar } from 'lucide-react'
 import { fadeInUp, staggerContainer } from '../utils/motion'
 import emailjs from '@emailjs/browser'
+import { Canvas } from '@react-three/fiber'
+import { Earth } from '../components/canvas/Earth'
 
 export const Contact = () => {
     const formRef = useRef()
@@ -39,7 +41,13 @@ export const Contact = () => {
 
     return (
         <Section id="contact" className="py-32 bg-navy-900 relative">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal/5 rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-full h-full pointer-events-none z-0 opacity-40 lg:opacity-100">
+                <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
+                    <ambientLight intensity={0.5} />
+                    <pointLight position={[10, 10, 10]} />
+                    <Earth />
+                </Canvas>
+            </div>
 
             <motion.div
                 variants={staggerContainer}

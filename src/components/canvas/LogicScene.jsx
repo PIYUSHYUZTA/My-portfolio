@@ -84,17 +84,17 @@ function GlassCore() {
 
     return (
         <group>
-            <mesh ref={mesh} scale={1.5}>
-                <icosahedronGeometry args={[1, 0]} />
+            <mesh ref={mesh} scale={1.2}>
+                <torusKnotGeometry args={[0.8, 0.3, 128, 16]} />
                 <MeshTransmissionMaterial
-                    backside samples={16} resolution={512} transmission={0.95} roughness={0.1}
-                    clearcoat={1} ior={1.2} thickness={0.5} chromaticAberration={0.06} anisotropy={0.3}
-                    distortion={0.5} distortionScale={0.5} temporalDistortion={0.2} color="#ffffff" bg="#030305"
+                    backside samples={16} resolution={512} transmission={0.95} roughness={0.0}
+                    clearcoat={1} ior={1.5} thickness={0.5} chromaticAberration={1} anisotropy={1}
+                    distortion={0.8} distortionScale={0.5} temporalDistortion={0.1} color="#ffffff" bg="#030305"
                 />
             </mesh>
-            <mesh scale={0.7}>
-                <icosahedronGeometry args={[1, 1]} />
-                <meshBasicMaterial color="#3b82f6" wireframe transparent opacity={0.3} />
+            <mesh scale={1.5}>
+                <sphereGeometry args={[1, 32, 32]} />
+                <meshBasicMaterial color="#3b82f6" wireframe transparent opacity={0.05} />
             </mesh>
         </group>
     )

@@ -10,7 +10,7 @@ import { Experience } from './sections/Experience'
 import { Certifications } from './sections/Certifications'
 import { CustomCursor } from './components/ui/CustomCursor'
 import { Navbar } from './components/ui/Navbar'
-import { Preloader } from './components/ui/Preloader'
+import { HackerPreloader } from './components/ui/HackerPreloader'
 import { ScrollToTop } from './components/ui/ScrollToTop'
 import { SmoothScroll } from './components/ui/SmoothScroll'
 import { LogicScene } from './components/canvas/LogicScene'
@@ -33,7 +33,7 @@ export default function App() {
       <CustomCursor />
 
       <AnimatePresence mode="wait">
-        {loading && <Preloader onComplete={() => setLoading(false)} />}
+        {loading && <HackerPreloader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
       {!loading && (
