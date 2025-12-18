@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react' // Deployment fix v3
 import { Section } from '../components/ui/Section'
 import { motion } from 'framer-motion'
 import { WarpTunnel } from '../components/canvas/WarpTunnel'
