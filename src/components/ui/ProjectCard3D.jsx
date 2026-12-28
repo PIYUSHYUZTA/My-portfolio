@@ -66,7 +66,7 @@ export const ProjectCard3D = ({ project, index, onClick }) => {
                 {/* 3D Floating Content - TECH STACK */}
                 <div
                     style={{ transform: "translateZ(50px)" }}
-                    className="absolute -top-4 -right-4 flex flex-col items-end gap-2 pointer-events-none z-20"
+                    className="absolute -top-4 -right-2 sm:-right-4 flex flex-col items-end gap-2 pointer-events-none z-20"
                 >
                     {project.tags.slice(0, 2).map((tag, i) => (
                         <span key={i} className="px-3 py-1 bg-navy-900/90 border border-teal/30 text-teal text-xs font-mono font-bold rounded-lg shadow-lg backdrop-blur-md">

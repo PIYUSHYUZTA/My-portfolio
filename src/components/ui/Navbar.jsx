@@ -113,14 +113,14 @@ export const Navbar = () => {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: '100%' }}
                         transition={{ duration: 0.3 }}
-                        className="fixed inset-0 z-40 bg-black flex flex-col items-center justify-center gap-8 md:hidden"
+                        className="fixed inset-0 z-40 bg-black flex flex-col items-center gap-8 overflow-y-auto py-6 [@media(max-height:560px)]:pt-20 md:hidden"
                     >
                         {navLinks.map((link, idx) => (
                             <a
                                 key={link.name}
                                 href={link.href}
                                 onClick={() => setIsOpen(false)}
-                                className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600"
+                                className="first:mt-auto text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600"
                             >
                                 {link.name}
                             </a>
@@ -134,7 +134,7 @@ export const Navbar = () => {
                             Hire Me
                         </a>
 
-                        <div className="flex gap-6 mt-8">
+                        <div className="flex gap-6 mt-8 mb-auto">
                             <a href="#" className="text-slate-400 hover:text-white"><FiGithub size={24} /></a>
                             <a href="#" className="text-slate-400 hover:text-white"><FiLinkedin size={24} /></a>
                             <a href="#" className="text-slate-400 hover:text-white"><FiMail size={24} /></a>

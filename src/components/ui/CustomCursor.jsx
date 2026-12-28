@@ -37,6 +37,7 @@ export const CustomCursor = () => {
     return (
         <motion.div
             ref={cursorRef}
+            className="[@media(pointer:coarse)]:hidden"
             style={{
                 position: 'fixed',
                 top: 0,

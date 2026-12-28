@@ -64,7 +64,7 @@ export const HackerPreloader = ({ onComplete }) => {
     return (
         <div
             ref={containerRef}
-            className="fixed inset-0 z-[99999] bg-black flex flex-col justify-end p-10 md:p-20 font-mono text-teal overflow-hidden"
+            className="fixed inset-0 z-[99999] bg-black flex flex-col justify-end p-6 sm:p-10 md:p-20 font-mono text-teal overflow-hidden"
         >
             <div ref={textRef} className="w-full max-w-4xl">
                 {lines.map((line, i) => (
@@ -72,9 +72,9 @@ export const HackerPreloader = ({ onComplete }) => {
                         key={i}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="mb-1 text-sm md:text-lg opacity-80"
+                        className="mb-1 text-[11px] sm:text-sm md:text-lg opacity-80"
                     >
-                        <span className="text-slate-500 mr-4">{(1000 + i * 42).toString(16).toUpperCase()} ::</span>
+                        <span className="text-slate-500 mr-2 sm:mr-4">{(1000 + i * 42).toString(16).toUpperCase()} ::</span>
                         <span className={i === lines.length - 1 ? "text-white font-bold" : "text-teal"}>
                             {line}
                         </span>
