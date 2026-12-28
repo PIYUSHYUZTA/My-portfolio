@@ -127,6 +127,14 @@ a {
   padding: 0 1.5rem;
 }
 
+/* Sections nest one container in another. Keep a single side margin on phones. */
+@media (max-width: 767px) {
+  .container .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 .section {
   padding: var(--section-spacing) 0;
   position: relative;
