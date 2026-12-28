@@ -7,7 +7,7 @@ import { fadeInUp, staggerContainer } from '../utils/motion'
 
 export const Hero = () => {
   return (
-    <Section id="home" className="h-screen flex items-center justify-center relative overflow-hidden p-0">
+    <Section id="home" className="h-screen [@media(max-height:500px)]:h-auto flex items-center justify-center relative overflow-hidden p-0">
 
       {/* 1. THE WARP TUNNEL BACKGROUND */}
       <WarpTunnel />
@@ -25,7 +25,7 @@ export const Hero = () => {
           <motion.h1
             variants={fadeInUp}
             className="font-bold leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50 mix-blend-overlay"
-            style={{ fontSize: 'clamp(4rem, 15vw, 15rem)' }}
+            style={{ fontSize: 'clamp(2.5rem, 15vw, 15rem)' }}
           >
             DIGITAL
           </motion.h1>
@@ -33,7 +33,7 @@ export const Hero = () => {
           <motion.h1
             variants={fadeInUp}
             className="font-bold leading-[0.8] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-teal to-teal/50"
-            style={{ fontSize: 'clamp(4rem, 15vw, 15rem)' }}
+            style={{ fontSize: 'clamp(2.5rem, 15vw, 15rem)' }}
           >
             ARCHITECT
           </motion.h1>
@@ -44,14 +44,14 @@ export const Hero = () => {
           </motion.p>
 
           {/* CTA BUTTONS (Pointer Events Auto to clickable) */}
-          <motion.div variants={fadeInUp} className="mt-12 flex gap-6 justify-center pointer-events-auto">
+          <motion.div variants={fadeInUp} className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6 pointer-events-auto">
             <Magnetic>
-              <a href="#work" className="px-10 py-5 bg-teal text-black font-bold text-lg rounded-full hover:scale-110 transition-transform shadow-[0_0_50px_rgba(100,255,218,0.5)]">
+              <a href="#work" className="inline-block sm:inline whitespace-nowrap px-10 py-5 bg-teal text-black font-bold text-lg rounded-full hover:scale-110 transition-transform shadow-[0_0_50px_rgba(100,255,218,0.5)]">
                 Enter System
               </a>
             </Magnetic>
             <Magnetic>
-              <a href="#contact" className="px-10 py-5 border border-white/20 bg-black/50 backdrop-blur-md text-white font-bold text-lg rounded-full hover:bg-white/10 transition-all">
+              <a href="#contact" className="inline-block sm:inline whitespace-nowrap px-10 py-5 border border-white/20 bg-black/50 backdrop-blur-md text-white font-bold text-lg rounded-full hover:bg-white/10 transition-all">
                 Contact Me
               </a>
             </Magnetic>

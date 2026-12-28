@@ -69,8 +69,8 @@ export const Achievements = () => {
     return (
         <Section id="achievements" className="py-20 bg-navy-900 relative">
             <div className="container mx-auto px-4">
-                <div className="bg-[#112240]/50 backdrop-blur-md border border-[#233554] rounded-3xl p-8 md:p-12">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+                <div className="bg-[#112240]/50 backdrop-blur-md border border-[#233554] rounded-3xl p-6 sm:p-8 md:p-12">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-8 md:gap-12">
                         {stats.map((stat, index) => (
                             <div key={index} className="text-center group">
                                 <div
@@ -85,7 +85,7 @@ export const Achievements = () => {
                                     <span className="text-blue-500">{stat.suffix}</span>
                                 </h3>
 
-                                <p className="text-sm md:text-base text-slate-400 font-medium uppercase tracking-wider">
+                                <p className="text-xs sm:text-sm md:text-base text-slate-400 font-medium uppercase tracking-wider">
                                     {stat.label}
                                 </p>
                             </div>

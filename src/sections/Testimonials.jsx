@@ -38,12 +38,12 @@ export const Testimonials = () => {
     }, [])
 
     return (
-        <Section id="testimonials" className="py-20 bg-navy-900">
+        <Section id="testimonials" className="py-20 overflow-hidden bg-navy-900">
             <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center" data-aos="fade-up">
                 Client <span className="text-blue-500">Stories</span>
             </h2>
 
-            <div className="max-w-4xl mx-auto relative h-[400px] flex items-center justify-center">
+            <div className="max-w-4xl mx-auto relative h-[480px] sm:h-[400px] flex items-center justify-center">
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={index}

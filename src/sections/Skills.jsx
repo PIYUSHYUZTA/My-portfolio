@@ -56,7 +56,7 @@ export const Skills = () => {
     ];
 
     return (
-        <Section id="skills" className="py-32 relative bg-navy-900">
+        <Section id="skills" className="py-32 relative overflow-hidden bg-navy-900">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-teal/5 rounded-full blur-[120px] pointer-events-none" />
 
             <motion.div

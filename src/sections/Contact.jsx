@@ -126,26 +126,26 @@ export const Contact = () => {
 
                     {/* Right: Quick Connect */}
                     <motion.div variants={fadeInUp} className="flex flex-col justify-center space-y-8">
-                        <div className="p-8 bg-navy-800 border border-navy-700 rounded-lg hover:border-teal/30 transition-colors">
+                        <div className="p-6 sm:p-8 bg-navy-800 border border-navy-700 rounded-lg hover:border-teal/30 transition-colors">
                             <h3 className="text-xl font-bold text-slate-light mb-6">Quick Connect</h3>
                             <div className="space-y-6">
-                                <a href="mailto:piyushnawani353@gmail.com" className="flex items-center gap-4 text-slate hover:text-teal transition-colors group">
-                                    <div className="w-12 h-12 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
+                                <a href="mailto:piyushnawani353@gmail.com" className="flex items-center gap-3 sm:gap-4 text-slate hover:text-teal transition-colors group">
+                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
                                         <Mail size={22} />
                                     </div>
-                                    <span className="text-lg">piyushnawani353@gmail.com</span>
+                                    <span className="min-w-0 break-words text-[15px] sm:text-lg">piyushnawani353<wbr />@gmail.com</span>
                                 </a>
-                                <a href="tel:+918979899113" className="flex items-center gap-4 text-slate hover:text-teal transition-colors group">
-                                    <div className="w-12 h-12 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
+                                <a href="tel:+918979899113" className="flex items-center gap-3 sm:gap-4 text-slate hover:text-teal transition-colors group">
+                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
                                         <Smartphone size={22} />
                                     </div>
-                                    <span className="text-lg">+91 8979899113</span>
+                                    <span className="text-[15px] sm:text-lg">+91 8979899113</span>
                                 </a>
-                                <div className="flex items-center gap-4 text-slate hover:text-teal transition-colors group cursor-pointer">
-                                    <div className="w-12 h-12 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
+                                <div className="flex items-center gap-3 sm:gap-4 text-slate hover:text-teal transition-colors group cursor-pointer">
+                                    <div className="w-12 h-12 shrink-0 rounded-lg bg-navy-900 border border-navy-700 flex items-center justify-center group-hover:border-teal group-hover:text-teal transition-colors">
                                         <Linkedin size={22} />
                                     </div>
-                                    <span className="text-lg">LinkedIn Profile</span>
+                                    <span className="text-[15px] sm:text-lg">LinkedIn Profile</span>
                                 </div>
                             </div>
                         </div>

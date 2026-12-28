@@ -56,14 +56,14 @@ export const About = () => {
                             </p>
 
                             <div className="pt-8 grid grid-cols-2 gap-4">
-                                <div className="p-4 bg-navy-800 border border-navy-700 rounded flex items-center gap-3">
+                                <div className="p-4 bg-navy-800 border border-navy-700 rounded flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                                     <Code className="text-teal" size={24} />
                                     <div>
                                         <div className="text-2xl font-bold text-slate-light">25+</div>
                                         <div className="text-xs font-mono text-teal">Projects</div>
                                     </div>
                                 </div>
-                                <div className="p-4 bg-navy-800 border border-navy-700 rounded flex items-center gap-3">
+                                <div className="p-4 bg-navy-800 border border-navy-700 rounded flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
                                     <Award className="text-teal" size={24} />
                                     <div>
                                         <div className="text-2xl font-bold text-slate-light">02</div>

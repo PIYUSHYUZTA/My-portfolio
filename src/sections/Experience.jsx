@@ -44,7 +44,7 @@ export const Experience = () => {
 
             <div className="max-w-4xl mx-auto relative px-4">
                 {/* Central Line */}
-                <div className="absolute left-8 md:left-1/2 transform md:-translate-x-1/2 h-full w-[2px] bg-white/10"></div>
+                <div className="absolute left-12 md:left-1/2 transform -translate-x-1/2 h-full w-[2px] bg-white/10"></div>
 
                 {roadmap.map((item, idx) => (
                     <motion.div
@@ -65,12 +65,12 @@ export const Experience = () => {
                         <div className={`w-full md:w-1/2 pl-16 md:pl-0 ${idx % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
                             <div className="glass-card p-6 border border-white/5 hover:border-blue-500/30 transition-all group">
                                 <div className="flex items-center gap-2 text-blue-400 font-mono text-xs mb-2 uppercase tracking-widest">
-                                    <Calendar size={12} />
+                                    <Calendar size={12} className="shrink-0" />
                                     <span>{item.date}</span>
                                 </div>
                                 <h3 className="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">{item.role}</h3>
                                 <h4 className="text-slate-400 font-medium mb-4 flex items-center gap-2 text-sm">
-                                    <GraduationCap size={16} /> {item.place}
+                                    <GraduationCap size={16} className="shrink-0" /> {item.place}
                                 </h4>
                                 <p className="text-slate-400 text-sm leading-relaxed mb-4">
                                     {item.desc}
