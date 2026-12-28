@@ -70,7 +70,7 @@ To make a production build, run `npm run build`. The finished files go to `dist/
 
 ## What's next
 
-The next steps are to connect the contact form, add the resume and real project links, fix the layout on phones and make the light theme easier to read.
+The next steps are to connect the contact form, add the resume and real project links, and make the light theme easier to read.
 
 ## Author
 
