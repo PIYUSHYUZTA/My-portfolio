@@ -4,13 +4,8 @@ import { motion } from 'framer-motion'
 import { WarpTunnel } from '../components/canvas/WarpTunnel'
 import { Magnetic } from '../components/ui/Magnetic'
 import { fadeInUp, staggerContainer } from '../utils/motion'
-import { ShowreelModal } from '../components/ui/ShowreelModal'
-import { Play } from 'lucide-react'
-import { useState } from 'react'
 
 export const Hero = () => {
-  const [showreelOpen, setShowreelOpen] = useState(false)
-
   return (
     <Section id="home" className="h-screen flex items-center justify-center relative overflow-hidden p-0">
 
@@ -25,17 +20,6 @@ export const Hero = () => {
         className="relative z-10 w-full h-full flex flex-col items-center justify-center pointer-events-none"
       >
         <div className="container mx-auto px-6 text-center">
-
-          {/* TOP LABEL */}
-          <motion.div variants={fadeInUp} className="mb-4">
-            <button
-              onClick={() => setShowreelOpen(true)}
-              className="pointer-events-auto inline-flex items-center gap-2 px-6 py-2 rounded-full border border-teal/30 bg-black/50 backdrop-blur-md text-teal font-mono text-sm tracking-[0.2em] uppercase hover:bg-teal/10 transition-colors cursor-pointer group"
-            >
-              <Play size={14} className="fill-teal group-hover:scale-125 transition-transform" />
-              Watch Showreel
-            </button>
-          </motion.div>
 
           {/* MASSIVE TYPOGRAPHY */}
           <motion.h1
@@ -78,9 +62,6 @@ export const Hero = () => {
 
       {/* 3. VIGNETTE OVERLAY */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] opacity-80" />
-
-      {/* 4. MODALS */}
-      <ShowreelModal isOpen={showreelOpen} onClose={() => setShowreelOpen(false)} />
 
     </Section>
   )
