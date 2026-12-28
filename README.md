@@ -1,78 +1,77 @@
-# Piyush Nawani - Interactive 3D Portfolio Platform
+# My Portfolio
 
-> **Status**: Beta Release (Ready for Review)
-> **Version**: 2.0.0 (Ultra-Premium Architecture)
+> A portfolio website with 3D scenes, animated sections and project case studies.
 
-## 📋 Executive Summary
-This project is a high-performance, immersive web application designed to showcase advanced software engineering capabilities. Unlike standard static portfolios, this platform utilizes a **hybrid rendering engine** combining WebGL (Three.js) for 3D logic visualization and DOM abstractions (React + GSAP) for cinematic UI interactions.
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-0AE448?style=flat-square&logo=gsap&logoColor=black)
 
-The objective was to build a system that reflects the price point of **₹50,000+** by demonstrating mastery over performance, aesthetics, and complex state management.
+This is the code for my personal portfolio, a one-page site built with React and Three.js. It opens with a moving 3D tunnel, then scrolls through my background, projects, skills and certifications, and ends with a contact section.
 
----
+It is still a work in progress. The contact form runs in demo mode, so it shows a success message but doesn't send anything yet. The resume file and the project links still need to be added.
 
-## 🏗 Technical Architecture
+## Key features
 
-### Core Stack
-- **Runtime**: React 19 (Latest) on Vite 6 (High-performance bundler)
-- **Animation Engine**: 
-    - **GSAP (GreenSock)**: Used for timeline-based sequencing (Preloader, ScrollTriggers).
-    - **Framer Motion**: Handles physics-based interactions (Spring animations, Gesture tracking).
-- **3D Engine**: 
-    - **React Three Fiber (R3F)**: Declarative scene graph for the background "Logic Scene".
-    - **Drei & Post-Processing**: Advanced shaders (Bloom, Depth of Field, Noise) for the "Glass" aesthetic.
+- **3D first screen:** a wireframe tunnel moves behind the title
+- **Moving background:** a field of particles turns with the mouse and shifts as you scroll
+- **Project case studies:** cards tilt under the mouse and open a window with the problem, the solution, a gallery and the tools used
+- **Contact section:** a 3D globe turns slowly behind the form
+- **Dark and light themes:** the site remembers which one you chose
+- Smooth scrolling, a custom cursor, numbers that count up and a short opening animation
 
-### Key Features Implemented
+## Screenshot
 
-#### 1. cinematic Initialization ("The Preloader")
-- **Tech**: Custom React Hook + GSAP Timeline.
-- **Function**: A deterministic loading sequence (0-100%) that ensures all 3D assets and fonts are hydrated before the user sees the interface. This prevents "layout shift" and establishes a premium feel immediately.
+![My Portfolio screenshot](docs/screenshot.jpg)
 
-#### 2. The "Glassmorphism" Engine
-- **Tech**: CSS3 Variables + Backdrop Filter API.
-- **Function**: A dedicated style engine (`glass.css`) that creates real-time blurring and noise textures. This mimics OS-level design (like MacOS or VisionOS) rather than standard flat web design.
+## Quick start
 
-#### 3. Magnetic Interaction System
-- **Tech**: Vector Math + Framer Motion Springs.
-- **Function**: The `CustomCursor` component calculates delta vectors between the mouse and interactive elements, creating a "magnetic" pull effect that physically guides the user's hand to call-to-actions.
+**You need:** [Node.js](https://nodejs.org) 22.12 or newer and [Git](https://git-scm.com).
 
-#### 4. Scrollytelling & Kinetic Typography
-- **Tech**: GSAP ScrollTrigger.
-- **Function**: Text doesn't just sit on the page; it captures scroll events to reveal itself character-by-character or via opacity gradients, turning the act of reading into an interactive journey.
+**On Windows,** run these commands in Command Prompt. PowerShell blocks `npm` by default.
 
----
+1. Get the code and install it:
 
-## 🚀 Setup & Deployment Instructions
+   ```bash
+   git clone https://github.com/PIYUSHYUZTA/My-portfolio.git
+   cd My-portfolio
+   npm install
+   ```
 
-### Prerequisites
-- Node.js v18+
-- NPM v9+
+2. Start the site. Press Ctrl+C when you want to stop it.
 
-### Installation
-```bash
-# 1. Install dependencies (Clean install recommended)
-npm ci
+   ```bash
+   npm run dev
+   ```
 
-# 2. Start Development Server (Hot Module Replacement active)
-npm run dev
-```
+3. Open <http://localhost:5173> in your browser. The opening animation takes about four seconds.
 
-### Production Build
-```bash
-# Compile and optimize assets
-npm run build
+## How to use it
 
-# Preview production build locally
-npm run preview
-```
+1. Click **Enter System** to jump to the projects, or use the menu at the top.
+2. Click a project card to open its case study.
+3. Click the sun icon at the top right to switch between the dark and light themes.
 
----
+## Make it your own
 
-## 🧪 For Reviewers (Seniors)
-**Focus Areas for Inspection:**
-1.  **`src/components/canvas/LogicScene.jsx`**: Check how we optimized the particle system count (800 particles) to maintain 60FPS on mid-range devices using `useMemo` and direct buffer manipulation.
-2.  **`src/styles/glass.css`**: Review the tokenized CSS variables for the glass effect—this allows for system-wide theme changes (Dark/Light mode) in seconds.
-3.  **`src/sections/Projects.jsx`**: Observe the "Editorial" layout shift. We avoided the generic "Card" pattern for a more mature, list-based view with dynamic hover previews.
+- **Text:** each part of the page is one file in `src/sections/`. The project list is at the top of `Projects.jsx`.
+- **Resume:** save your file as `public/resume.pdf`, and the link in the About section will download it.
+- **Contact form:** create an [EmailJS](https://www.emailjs.com) account. Then, in `src/sections/Contact.jsx`, delete the `if (true)` demo block, uncomment the code below it and fill in your three EmailJS keys.
 
----
+To make a production build, run `npm run build`. The finished files go to `dist/`. The settings for hosting it on Netlify are already in `netlify.toml`.
 
-*Architected by Piyush Nawani.*
+## Tech stack
+
+- **Framework:** React 19 with Vite 7
+- **3D:** Three.js with React Three Fiber, Drei and React Postprocessing
+- **Animation:** Framer Motion, GSAP and Lenis for smooth scrolling
+- **Styling and icons:** Tailwind CSS 3, Lucide and React Icons
+
+## What's next
+
+The next steps are to connect the contact form, add the resume and real project links, fix the layout on phones and make the light theme easier to read.
+
+## Author
+
+Piyush Nawani · [GitHub](https://github.com/PIYUSHYUZTA) · [LinkedIn](https://www.linkedin.com/in/piyush-nawani-b60030249)
